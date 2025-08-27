@@ -1,0 +1,27 @@
+plugins {
+    id "java"
+}
+
+
+repositories {
+    mavenCentral()
+}
+
+group = 'com.example.gradlepluginworkshop'
+version = '1.0.0'
+
+dependencies {
+    implementation 'org.apache.commons:commons-compress:1.18'
+    implementation 'org.apache.commons:commons-io:2.4'
+}
+
+configurations.configureEach {
+    resolutionStrategy {
+        // fail eagerly on version conflict (includes transitive dependencies)
+        // e.g. multiple different versions of the same dependency (group and name are equal)
+        failOnVersionConflict()
+        failOnDynamicVersions()
+
+        // cache dynamic versions for 10 minutes
+    }
+}
