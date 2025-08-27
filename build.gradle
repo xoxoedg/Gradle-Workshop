@@ -1,5 +1,21 @@
+plugins {
+    id 'java'
+}
+
 repositories {
     mavenCentral()
+}
+
+subprojects {
+    repositories {
+        mavenCentral()
+    }
+    configurations.all {
+        resolutionStrategy {
+            failOnVersionConflict()
+            failOnDynamicVersions()
+        }
+    }
 }
 
 
