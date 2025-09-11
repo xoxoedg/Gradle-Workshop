@@ -1,0 +1,15 @@
+plugins {
+    id 'java-platform'
+}
+
+javaPlatform {
+    allowDependencies()
+}
+
+//Bill of Material BOM
+dependencies {
+    constraints {
+        api 'commons-io:commons-io:2.20.0'
+        api 'commons-fileupload:commons-fileupload:1.6.0'
+    }
+}

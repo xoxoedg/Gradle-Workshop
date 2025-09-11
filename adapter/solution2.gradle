@@ -1,0 +1,7 @@
+dependencies {
+    constraints {
+        implementation('commons-io:commons-io') {
+            version { strictly '2.20.0' }
+        }
+    }
+}
