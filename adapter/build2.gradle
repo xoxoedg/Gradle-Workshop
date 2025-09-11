@@ -1,0 +1,50 @@
+//----------------------Plugins-----------------------//
+
+plugins {
+    id 'java'
+}
+
+project.getPluginManager().apply("java")
+
+//----------------------Dependencies-----------------------//
+
+
+dependencies {
+    implementation 'commons-io:commons-io:2.20.0'
+}
+
+project.dependencies {
+    implementation 'commons-io:commons-io:2.20.0'
+}
+
+Dependency commonsIo = project.dependencies.add("implementation", 'commons-io:commons-io:2.20.0')
+
+//----------------------Group,Version-----------------------//
+
+group = 'com.example.gradlepluginworkshop'
+project.group = 'com.example.gradlepluginworkshop'
+project.setGroup('com.example.gradlepluginworkshop')
+
+version = '1.0.0'
+project.version = "1.0.0"
+project.setVersion("1.0.0")
+
+//----------------------Repositories-----------------------//
+
+repositories {
+    mavenCentral()
+}
+
+project.repositories.mavenCentral()
+
+//----------------------SourceSets-----------------------//
+
+sourceSets {
+    integrationTest {
+        java.srcDir 'src/integrationTest/java'
+    }
+}
+
+def sourceSet = project.sourceSets.create("integrationTest")
+sourceSet.java.srcDir("src/integrationTest/java")
+

@@ -1,6 +1,6 @@
 apply plugin: 'java-library'
 
-
+// --------------------------------------------------------------------//
 repositories {
     mavenCentral()
 }
@@ -13,6 +13,7 @@ configurations.all {
 dependencies {
     implementation 'commons-io:commons-io:2.20.0'
 }
+
 
 group = 'com.example.gradlepluginworkshop'
 version = '1.0.0'
