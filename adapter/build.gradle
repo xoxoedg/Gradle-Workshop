@@ -12,3 +12,38 @@ configurations.all {
 
 group = 'com.example.gradlepluginworkshop'
 version = '1.0.0'
+
+// Eager vs Lazy ./gradlew tasks --info
+Task task1 = tasks.create("eagerTask") {
+    println "CONFIG: eagerTask konfiguriert"
+    doLast { println "EXEC: eagerTask läuft" }
+}
+
+TaskProvider<Task> task2 = tasks.register("lazyTask") {
+    println "CONFIG: lazyTask konfiguriert"
+    doLast { println "EXEC: lazyTask läuft" }
+}
+
+// Lifecycle
+
+tasks.create("task3") {
+    println "Konfigurations Phase"
+
+    doFirst {
+        println "Start Execution Phase"
+    }
+
+    doLast {
+        println "Ende Execution Phase"
+    }
+
+    println "Auch Konfigurations Phase"
+}
+
+project.afterEvaluate {
+    println "Wir sind am Ende der Konfigurations Phase in diesem Projekt ${project.name}"
+}
+
+gradle.projectsEvaluated {
+    println "Wir sind am Ende der Konguration von allen Projekten"
+}
