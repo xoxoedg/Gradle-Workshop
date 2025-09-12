@@ -12,3 +12,5 @@ configurations.all {
 
 group = 'com.example.gradlepluginworkshop'
 version = '1.0.0'
+
+println "CONFIG: ${project.name} build.gradle wurde geladen"

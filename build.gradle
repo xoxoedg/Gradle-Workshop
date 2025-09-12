@@ -17,3 +17,5 @@ subprojects {
         }
     }
 }
+
+println "CONFIG: ${project.name} build.gradle wurde geladen"

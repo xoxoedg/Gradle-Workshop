@@ -17,3 +17,5 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+
+println "CONFIG: ${project.name} build.gradle wurde geladen"
