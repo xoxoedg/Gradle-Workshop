@@ -4,3 +4,73 @@ plugins {
 
 group = 'com.example.gradlepluginworkshop'
 version = '1.0.0'
+
+
+sourceSets {
+    wuff {
+        java {
+            srcDirs = ['src/wuff/java']
+        }
+        resources {
+            srcDirs = ['src/wuff/resources']
+        }
+    }
+}
+
+
+dependencies {
+    implementation 'org.apache.commons:commons-lang3:3.14.0'
+    runtimeOnly 'ch.qos.logback:logback-classic:1.4.11'
+
+    wuffImplementation 'org.slf4j:slf4j-api:2.0.13'
+    wuffRuntimeOnly 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
+}
+
+tasks.register("printClasspathMain") {
+    group = "debug"
+    description = "Printet compile & runtime classpath von 'main'"
+
+    doLast {
+        println "compileClasspath:"
+        sourceSets.main.compileClasspath.each { println "  - " + it }
+
+        println "runtimeClasspath:"
+        sourceSets.main.runtimeClasspath.each { println "  - " + it }
+    }
+}
+
+tasks.register("printClasspathWuff") {
+    group = "debug"
+    description = "Printet compile & runtime classpath von 'main'"
+
+    doLast {
+        println "compileClasspath:"
+        sourceSets.wuff.compileClasspath.each { println "  - " + it }
+
+        println "runtimeClasspath:"
+        sourceSets.wuff.runtimeClasspath.each { println "  - " + it }
+    }
+}
+
+
+tasks.register("debugSourceSets") {
+    doLast {
+        println "\nAlle verfügbaren SourceSets:"
+        sourceSets.each { ss ->
+            println "🔹 ${ss.name}"
+            println "   - Java: ${ss.java.srcDirs}"
+            println "   - Resources: ${ss.resources.srcDirs}"
+        }
+    }
+}
+
+tasks.register("printConfig") {
+    doLast {
+        configurations.findAll
+                { config -> config.name.toLowerCase().startsWith("wuff")}
+        .each {
+            println "${it.name}"
+        }
+    }
+}
+
