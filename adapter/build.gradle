@@ -18,6 +18,11 @@ dependencies {
 group = 'com.example.gradlepluginworkshop'
 version = '1.0.0'
 
+
+configurations {
+    myconfig
+}
+
 sourceSets {
     integrationTest {
         java {
@@ -26,7 +31,7 @@ sourceSets {
         resources {
             srcDir 'src/integrationTest/resources'
         }
-        compileClasspath += sourceSets.main.output
+        compileClasspath += sourceSets.main.output + configurations.myconfig
         runtimeClasspath += output + compileClasspath
     }
 }
@@ -42,7 +47,12 @@ dependencies {
     integrationTestImplementation 'junit:junit:4.13.2'
     integrationTestImplementation 'org.mockito:mockito-core:4.3.1'
     integrationTestRuntimeOnly 'org.slf4j:slf4j-simple:2.0.13'
+    myconfig 'co.elastic.apm:apm-agent-attach:1.55.0'
 }
+
+println "------------------------"
+println "$sourceSets.main.output.asPath}"
+println "------------------------"
 
 
 tasks.register("sourceSet") {
